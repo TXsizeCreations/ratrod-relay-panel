@@ -166,7 +166,7 @@ for your file manager is usually needed.
 2. The app opens. The pill in the top right reads **USB LINK** when the board is
    answering.
 3. Tap a relay to latch it on or off. Hold the **Starter** card for about
-   0.8 s — it cranks while you hold, and cuts itself at 4 s no matter what.
+   0.7 s — it cranks while you hold, and cuts itself at 4 s no matter what.
 4. **ALL OFF** drops everything immediately.
 5. The **gear** button renames any of the eight buttons. Names are stored on the
    phone (native `SharedPreferences`, mirrored into `localStorage`) and survive

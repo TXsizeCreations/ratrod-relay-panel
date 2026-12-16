@@ -256,6 +256,7 @@ let unoLink = false;   // controller can see the Arduino
 let usbOk   = true;    // USB link to the board is open
 let demo    = false;   // no controller found -> local simulation
 let authed  = true;
+let evtSeq  = 0;       // last Uno event already shown in the log
 let pollT   = null;
 let cards   = [];
 
@@ -512,6 +513,10 @@ async function poll(){
     usbOk   = j.usb  !== false;
     unoLink = j.link !== false;
     for (let i = 0; i < 8; i++) st[i] = j.ch[i] ? 1 : 0;
+    if (typeof j.evtseq === "number" && j.evtseq !== evtSeq && j.evt) {
+      evtSeq = j.evtseq;
+      log("UNO " + esc(j.evt), j.evt.indexOf("boot:") === 0 ? "" : "err");
+    }
     paint();
   } catch (e) {
     if (e instanceof AuthErr){

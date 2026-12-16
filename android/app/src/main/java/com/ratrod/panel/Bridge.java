@@ -1,6 +1,8 @@
 package com.ratrod.panel;
 
 import android.content.Context;
+import android.content.Intent;
+import android.net.Uri;
 import android.webkit.JavascriptInterface;
 
 /**
@@ -68,5 +70,39 @@ public class Bridge {
     public String disconnect() {
         link.close();
         return link.statusJson();
+    }
+
+    /**
+     * Opens an app on the phone (Spotify, YouTube, Maps). If the app is not
+     * installed, or the action fails, opens the web fallback in the browser.
+     * Returns {"ok":true} or {"error":"no-app"}.
+     */
+    @JavascriptInterface
+    public String open(String pkg, String uri, String fallbackUrl) {
+        try {
+            Intent i = null;
+            if (uri != null && !uri.isEmpty()) {
+                i = new Intent(Intent.ACTION_VIEW, Uri.parse(uri));
+                if (pkg != null && !pkg.isEmpty()) i.setPackage(pkg);
+            } else if (pkg != null && !pkg.isEmpty()) {
+                i = ctx.getPackageManager().getLaunchIntentForPackage(pkg);
+            }
+            if (i != null) {
+                i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                ctx.startActivity(i);
+                return "{\"ok\":true}";
+            }
+        } catch (Exception ignored) {
+        }
+        try {
+            if (fallbackUrl != null && !fallbackUrl.isEmpty()) {
+                Intent i = new Intent(Intent.ACTION_VIEW, Uri.parse(fallbackUrl));
+                i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                ctx.startActivity(i);
+                return "{\"ok\":true}";
+            }
+        } catch (Exception ignored) {
+        }
+        return RelayLink.errorJson("no-app");
     }
 }

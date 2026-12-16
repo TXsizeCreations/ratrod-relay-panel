@@ -161,16 +161,31 @@ for your file manager is usually needed.
 
 ## Using it
 
+The panel has three pages, selected by the tabs under the header:
+
+- **DRIVE** — the dashboard. A round **Starter** button sits in the centre,
+  with rectangular relay buttons around it: Ignition, Compressor and Lights on
+  the left; Fuel Pump, Fan and Acc on the right; Spare across the bottom.
+- **MUSIC** — opens Spotify, YouTube Music or YouTube on the phone. If the app
+  is not installed, the phone opens the website in the browser.
+- **MAPS** — opens Google Maps, or type a destination and tap **GO** to start
+  driving directions.
+
 1. Plug the phone into the Uno. Android asks permission to access the USB
    device — tick "use by default" and allow.
 2. The app opens. The pill in the top right reads **USB LINK** when the board is
    answering.
-3. Tap a relay to latch it on or off. Hold the **Starter** card for about
-   0.7 s — it cranks while you hold, and cuts itself at 4 s no matter what.
-4. **ALL OFF** drops everything immediately.
+3. Tap a relay to latch it on or off. Hold the **Starter** circle for about
+   0.7 s — the red ring fills, it cranks while you hold, and cuts itself at 4 s
+   no matter what.
+4. **ALL OFF** drops everything immediately and stays at the bottom of every
+   page.
 5. The **gear** button renames any of the eight buttons. Names are stored on the
    phone (native `SharedPreferences`, mirrored into `localStorage`) and survive
    an app restart; **RESET** puts the defaults back.
+6. Music and Maps open other apps on the phone. Android pauses this panel while
+   they are in front, then the USB link reconnects when you return. The starter
+   is still cut when the panel goes to the background.
 
 The screen is kept awake while the app is in front, and the app runs full
 screen — it is meant to sit on the dash.

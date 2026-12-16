@@ -3,129 +3,238 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#0a0a0b">
+<meta name="theme-color" content="#070708">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a0a0b'/%3E%3Ccircle cx='16' cy='16' r='8.5' fill='none' stroke='%23e0382b' stroke-width='3.5'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23070708'/%3E%3Ccircle cx='16' cy='16' r='8.5' fill='none' stroke='%23e1261c' stroke-width='3.5'/%3E%3C/svg%3E">
 <title>1951 &middot; Relay Panel</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 :root{
-  --bg:#0a0a0b;--line:#2c2c31;--ink:#eae7e0;--dim:#8b8781;--faint:#5d5a55;
-  --red:#e0382b;--amber:#f0a92b;--green:#3ecf72;--blue:#4a9bea;
+  --bg:#070708;--line:#2e2828;--line2:#4a201d;--ink:#f3eee7;--dim:#a59d94;--faint:#6d655f;
+  --red:#e1261c;--red-hi:#ff4a3d;--red-soft:#ff8c80;--red-deep:#3a0e0b;
   --sb:env(safe-area-inset-bottom,0px);--st:env(safe-area-inset-top,0px);
 }
 html,body{height:100%}
 body{margin:0;color:var(--ink);
-  background:radial-gradient(130% 70% at 50% -15%,#1a1a1e 0%,#0a0a0b 58%),var(--bg);
+  background:
+    radial-gradient(120% 50% at 50% -12%,rgba(225,38,28,.14) 0%,rgba(7,7,8,0) 62%),
+    radial-gradient(90% 45% at 50% 52%,rgba(225,38,28,.06) 0%,rgba(7,7,8,0) 72%),
+    var(--bg);
   font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
   display:flex;flex-direction:column;min-height:100dvh;height:100dvh;
   overscroll-behavior:none;user-select:none;-webkit-user-select:none;
   -webkit-font-smoothing:antialiased}
 button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+input{user-select:text;-webkit-user-select:text}
 
 /* ---------- header ---------- */
 header{display:flex;align-items:center;justify-content:space-between;gap:10px;
-  padding:calc(10px + var(--st)) 14px 10px;flex:none}
+  padding:calc(8px + var(--st)) 14px 8px;flex:none}
 .brand{display:flex;align-items:center;gap:10px;min-width:0}
-.yr{font-size:11px;letter-spacing:.22em;color:var(--red);border:1px solid rgba(224,56,43,.45);
-  border-radius:5px;padding:5px 6px 4px;line-height:1}
+.yr{font-size:11px;letter-spacing:.22em;color:var(--red-hi);border:1px solid rgba(225,38,28,.55);
+  border-radius:5px;padding:5px 6px 4px;line-height:1;background:rgba(225,38,28,.08)}
 .ttl{font-size:13px;font-weight:700;letter-spacing:.16em;line-height:1.15;white-space:nowrap}
 .ttl span{color:var(--faint);font-size:9px;letter-spacing:.24em;font-weight:400}
 .pill{display:flex;align-items:center;gap:6px;flex:none;
-  border:1px solid var(--line);background:#141416;border-radius:999px;
+  border:1px solid var(--line);background:#131315;border-radius:999px;
   padding:6px 10px 6px 8px;font-size:9px;letter-spacing:.16em;color:var(--dim)}
 .pill i{width:7px;height:7px;border-radius:50%;background:var(--faint);flex:none}
-.pill.ok{border-color:rgba(62,207,114,.45);color:var(--green)}
-.pill.ok i{background:var(--green);box-shadow:0 0 8px rgba(62,207,114,.9)}
-.pill.warn{border-color:rgba(240,169,43,.45);color:var(--amber)}
-.pill.warn i{background:var(--amber);box-shadow:0 0 8px rgba(240,169,43,.9)}
-.pill.bad{border-color:rgba(224,56,43,.5);color:var(--red)}
-.pill.bad i{background:var(--red);box-shadow:0 0 8px rgba(224,56,43,.9)}
+.pill.ok{border-color:rgba(225,38,28,.55);color:var(--ink);
+  background:linear-gradient(180deg,rgba(225,38,28,.18),rgba(19,19,21,.9))}
+.pill.ok i{background:var(--red-hi);box-shadow:0 0 8px rgba(255,74,61,.95)}
+.pill.warn{border-color:rgba(255,140,128,.55);color:var(--red-soft)}
+.pill.warn i{background:var(--red-soft);box-shadow:0 0 8px rgba(255,140,128,.9)}
+.pill.bad{border-color:var(--red);color:#fff;background:rgba(225,38,28,.32)}
+.pill.bad i{background:#fff;box-shadow:0 0 8px rgba(255,255,255,.9)}
 .hdr-r{display:flex;align-items:center;gap:8px;flex:none}
 #gear{width:34px;height:34px;flex:none;border:1px solid var(--line);border-radius:10px;
   background:#141416;color:var(--dim);display:flex;align-items:center;justify-content:center}
-#gear:active{background:#1d1d22;color:var(--ink)}
+#gear:active{background:#221312;color:var(--ink);border-color:rgba(225,38,28,.55)}
 
-/* ---------- grid ---------- */
-main{flex:1;min-height:0;overflow-y:auto;padding:0 10px 4px;
-  display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:minmax(78px,1fr);
-  gap:9px;align-content:stretch}
-.card{position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:7px;
-  padding:11px 12px;border-radius:15px;border:1px solid var(--line);
-  background:linear-gradient(180deg,#1a1a1e 0%,#111114 100%);
-  transition:border-color .15s,box-shadow .18s,transform .07s;text-align:left;overflow:hidden}
+/* ---------- page tabs ---------- */
+.tabs{display:flex;gap:6px;padding:0 10px 8px;flex:none}
+.tab{flex:1;min-height:42px;border:1px solid var(--line);border-radius:11px;
+  background:#111113;display:flex;align-items:center;justify-content:center;gap:7px;
+  font-size:10px;font-weight:700;letter-spacing:.17em;color:var(--dim);
+  transition:background .15s,border-color .15s,color .15s,transform .07s}
+.tab svg{width:15px;height:15px;flex:none}
+.tab:active{transform:scale(.98)}
+.tab.active{border-color:rgba(225,38,28,.72);color:#fff;
+  background:linear-gradient(180deg,rgba(225,38,28,.28),rgba(225,38,28,.09));
+  box-shadow:inset 0 0 0 1px rgba(225,38,28,.25),0 0 22px -12px rgba(255,74,61,.95)}
+.tab.active svg{color:var(--red-hi)}
+
+/* ---------- pages ---------- */
+#views{flex:1;min-height:0;display:flex;overflow:hidden}
+.page{display:none;flex:1;min-height:0;overflow-y:auto;flex-direction:column;
+  gap:10px;padding:2px 10px 6px}
+.page.active{display:flex}
+#page-drive{gap:0}
+
+/* ---------- drive dashboard ---------- */
+.dash{flex:1;min-height:360px;display:grid;gap:9px;
+  grid-template-columns:minmax(0,.95fr) minmax(118px,1.35fr) minmax(0,.95fr);
+  grid-template-rows:1fr 1fr 1fr auto;
+  grid-template-areas:
+    "c1 start c2"
+    "c3 start c4"
+    "c5 start c6"
+    "c7 c7 c7"}
+.card{position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:6px;
+  padding:9px 8px 8px;border-radius:13px;border:1px solid var(--line);
+  background:linear-gradient(160deg,#19191c 0%,#101012 58%,#0b0b0d 100%);
+  transition:border-color .15s,box-shadow .18s,transform .07s,background .15s;
+  text-align:left;overflow:hidden}
+.card::before{content:"";position:absolute;top:0;left:0;right:0;height:2px;pointer-events:none;
+  background:linear-gradient(90deg,transparent,rgba(225,38,28,.65),transparent);
+  opacity:.35;transition:opacity .15s}
 .card:active{transform:scale(.972)}
-.card.wide{grid-column:span 2;flex-direction:row;align-items:center;gap:12px}
-.card.wide .inf{display:flex;flex-direction:column;gap:4px;flex:1;min-width:0}
-.row{display:flex;align-items:center;gap:8px;min-width:0}
-.led{width:9px;height:9px;border-radius:50%;background:#3a3a3f;flex:none;
+.card .top{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.ico{width:17px;height:17px;color:#8c3c36;flex:none;transition:color .15s}
+.led{width:8px;height:8px;border-radius:50%;background:#392222;flex:none;
   box-shadow:inset 0 0 3px #000;transition:background .15s,box-shadow .15s}
-.nm{font-size:14px;font-weight:700;letter-spacing:.055em;text-transform:uppercase;
-  line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.card.wide .nm{font-size:17px;letter-spacing:.1em}
-.sb{font-size:9px;letter-spacing:.13em;color:var(--faint);text-transform:uppercase;
-  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.bar{height:3px;border-radius:2px;background:#26262b;overflow:hidden;flex:none}
-.bar i{display:block;height:100%;width:0;background:var(--amber);transition:width .09s linear}
-.card.on{border-color:rgba(62,207,114,.5);
-  box-shadow:inset 0 0 0 1px rgba(62,207,114,.15),0 12px 28px -20px rgba(62,207,114,.9)}
-.card.on .led{background:var(--green);box-shadow:0 0 10px rgba(62,207,114,.85)}
-.card.on .bar i{width:100%!important;background:var(--green)}
-.card.hot{border-color:rgba(224,56,43,.5)}
-.card.hot .led{background:var(--red);box-shadow:0 0 10px rgba(224,56,43,.85)}
-.card.arming{border-color:var(--amber);box-shadow:inset 0 0 0 1px rgba(240,169,43,.3)}
-.card.cranking{border-color:var(--amber);
-  box-shadow:0 0 0 1px rgba(240,169,43,.5) inset,0 0 22px -6px rgba(240,169,43,.55)}
-.card.cranking .nm{color:var(--amber)}
-.card.dead{opacity:.45}
+.nm{font-size:clamp(9.5px,2.95vw,12.5px);font-weight:700;letter-spacing:.035em;text-transform:uppercase;
+  line-height:1.08;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;
+  -webkit-box-orient:vertical;overflow:hidden}
+.sb{font-size:8px;letter-spacing:.09em;color:var(--faint);text-transform:uppercase;
+  line-height:1.35;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;
+  -webkit-box-orient:vertical;overflow:hidden}
+.card.on{border-color:rgba(225,38,28,.78);
+  background:linear-gradient(160deg,#2c0d0a 0%,#190808 68%,#100505 100%);
+  box-shadow:inset 0 0 0 1px rgba(225,38,28,.28),0 0 26px -13px rgba(255,74,61,.95)}
+.card.on::before{opacity:1}
+.card.on .led{background:var(--red-hi);box-shadow:0 0 10px rgba(255,74,61,.95)}
+.card.on .ico{color:var(--red-hi)}
+.card.on .nm{color:#fff}
+.card.dead{opacity:.4}
+.card[data-i="7"]{flex-direction:row;align-items:center;justify-content:flex-start;gap:10px;
+  padding:10px 14px;min-height:56px}
+.card[data-i="7"] .top{flex:none;gap:8px}
+.card[data-i="7"] .nm{flex:none}
+.card[data-i="7"] .sb{flex:1;min-width:0;text-align:right;display:block;
+  white-space:nowrap;text-overflow:ellipsis}
+
+/* round starter, center of the dashboard */
+.starter{grid-area:start;align-self:center;justify-self:center;
+  width:min(100%,210px);aspect-ratio:1;border-radius:50%;padding:0;
+  display:flex;align-items:center;justify-content:center;
+  border:1px solid rgba(225,38,28,.5);
+  background:radial-gradient(circle at 50% 36%,#2d0c09 0%,#150606 56%,#0a0505 100%);
+  box-shadow:inset 0 0 22px rgba(0,0,0,.6),0 18px 42px -22px #000,0 0 36px -16px rgba(225,38,28,.8);
+  transition:transform .07s,box-shadow .18s,border-color .15s}
+.starter::before{display:none}
+.starter:active{transform:scale(.97)}
+.gauge{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.g-ticks{fill:none;stroke:rgba(225,38,28,.38);stroke-width:2;stroke-dasharray:1.8 10.505}
+.g-track{fill:none;stroke:rgba(255,255,255,.06);stroke-width:5}
+.g-prog{fill:none;stroke:var(--red-hi);stroke-width:5;stroke-linecap:round;
+  stroke-dasharray:540.35;stroke-dashoffset:540.35;
+  filter:drop-shadow(0 0 5px rgba(255,74,61,.85));transition:stroke-dashoffset .05s linear}
+.g-core{position:relative;z-index:1;width:72%;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:5px;text-align:center}
+.starter .led{width:9px;height:9px;margin-bottom:1px}
+.starter .nm{font-size:16px;letter-spacing:.13em;line-height:1.05}
+.starter .sb{font-size:7.5px;letter-spacing:.1em;white-space:normal;line-height:1.4;max-width:100%}
+.starter.on{border-color:rgba(255,74,61,.85);
+  box-shadow:inset 0 0 30px rgba(225,38,28,.28),0 0 40px -13px rgba(255,74,61,.95)}
+.starter.on .g-prog{filter:drop-shadow(0 0 8px rgba(255,74,61,1))}
+.starter.arming{border-color:var(--red-hi);
+  box-shadow:inset 0 0 28px rgba(225,38,28,.32),0 0 32px -10px rgba(255,74,61,.85)}
+.starter.cranking{border-color:var(--red-hi);animation:pulse .55s ease-in-out infinite alternate}
+.starter.cranking .nm{color:#fff}
+@keyframes pulse{
+  from{box-shadow:inset 0 0 26px rgba(255,74,61,.25),0 0 28px -12px rgba(255,74,61,.8)}
+  to{box-shadow:inset 0 0 46px rgba(255,74,61,.5),0 0 50px -8px rgba(255,74,61,1)}
+}
+
+/* ---------- music + maps pages ---------- */
+.page-head{padding:4px 2px 0}
+.page-head h2{margin:0;font-size:18px;letter-spacing:.22em;color:var(--ink)}
+.page-head p{margin:5px 0 0;font-size:9.5px;letter-spacing:.1em;color:var(--dim);text-transform:uppercase}
+.tiles{display:flex;flex-direction:column;gap:9px}
+.tile{display:flex;align-items:center;gap:12px;padding:12px 14px;min-height:74px;
+  border-radius:15px;border:1px solid var(--line);
+  background:linear-gradient(140deg,#19191c 0%,#0f0f11 70%,#0b0b0d 100%);
+  text-align:left;transition:border-color .15s,background .15s,transform .07s,box-shadow .15s}
+.tile:active{transform:scale(.985);border-color:rgba(225,38,28,.75);
+  background:linear-gradient(140deg,#2a0d0b 0%,#150707 100%);
+  box-shadow:inset 0 0 0 1px rgba(225,38,28,.25),0 0 24px -14px rgba(255,74,61,.9)}
+.tile-ico{width:42px;height:42px;border-radius:12px;border:1px solid rgba(225,38,28,.42);
+  background:radial-gradient(circle at 35% 30%,rgba(225,38,28,.3),rgba(10,10,12,.25));
+  display:flex;align-items:center;justify-content:center;color:var(--red-hi);flex:none}
+.tile-ico svg{width:22px;height:22px}
+.tile-txt{display:flex;flex-direction:column;gap:4px;min-width:0;flex:1}
+.tile-txt strong{font-size:14px;letter-spacing:.12em;text-transform:uppercase;line-height:1.15}
+.tile-txt small{font-size:8.5px;letter-spacing:.12em;color:var(--faint);text-transform:uppercase}
+.tile-go{font-size:8.5px;letter-spacing:.16em;color:var(--red-soft);
+  border:1px solid rgba(225,38,28,.4);border-radius:8px;padding:6px 8px;flex:none}
+.note-card,.nav-card{border:1px solid var(--line);border-radius:15px;padding:13px 14px;
+  background:linear-gradient(160deg,#151517,#0d0d0f);
+  font-size:9.5px;line-height:1.65;letter-spacing:.06em;color:var(--dim)}
+.nav-card label{display:block;font-size:8.5px;letter-spacing:.16em;color:var(--faint);
+  text-transform:uppercase;margin-bottom:7px}
+.nav-row{display:flex;gap:8px}
+.nav-row input{flex:1;min-width:0;background:#09090b;border:1px solid var(--line);
+  border-radius:10px;padding:12px 12px;color:var(--ink);font:inherit;font-size:12px;
+  letter-spacing:.03em}
+.nav-row input:focus{outline:none;border-color:rgba(225,38,28,.8);
+  box-shadow:0 0 0 1px rgba(225,38,28,.25)}
+#goBtn{flex:none;padding:0 18px;min-width:68px;border-radius:10px;
+  border:1px solid rgba(225,38,28,.75);
+  background:linear-gradient(180deg,rgba(225,38,28,.34),rgba(225,38,28,.12));
+  color:#fff;font-size:12px;font-weight:700;letter-spacing:.18em;
+  transition:background .15s,transform .07s}
+#goBtn:active{background:rgba(225,38,28,.5);transform:scale(.98)}
+.nav-card .hint{margin-top:9px;font-size:9px;color:var(--faint);line-height:1.55}
 
 /* ---------- log + footer ---------- */
-#log{flex:none;height:46px;overflow:hidden;padding:0 14px;
-  font-size:9.5px;line-height:1.45;letter-spacing:.04em;color:var(--faint)}
+#log{flex:none;height:32px;overflow:hidden;padding:0 14px;
+  font-size:9px;line-height:1.45;letter-spacing:.04em;color:var(--faint)}
 #log b{color:var(--dim);font-weight:400}
-#log .on{color:var(--green)}#log .off{color:var(--faint)}
-#log .err{color:var(--red)}
-footer{flex:none;padding:6px 10px calc(10px + var(--sb))}
-#kill{width:100%;height:60px;border-radius:16px;border:1px solid rgba(224,56,43,.55);
-  background:linear-gradient(180deg,rgba(224,56,43,.16),rgba(224,56,43,.06));
+#log .on{color:var(--red-soft)}#log .off{color:var(--faint)}
+#log .err{color:var(--red-hi)}
+footer{flex:none;padding:5px 10px calc(9px + var(--sb))}
+#kill{width:100%;height:56px;border-radius:15px;border:1px solid rgba(225,38,28,.68);
+  background:linear-gradient(180deg,rgba(225,38,28,.24),rgba(225,38,28,.08));
   display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
-  letter-spacing:.2em;font-size:15px;font-weight:700;color:#ff8a7e;
-  transition:transform .07s,background .15s}
-#kill:active{transform:scale(.985);background:rgba(224,56,43,.32)}
-#kill small{font-size:8.5px;letter-spacing:.2em;color:rgba(255,138,126,.6);font-weight:400}
+  letter-spacing:.2em;font-size:15px;font-weight:700;color:#ff9a90;
+  transition:transform .07s,background .15s,box-shadow .15s}
+#kill:active{transform:scale(.985);background:rgba(225,38,28,.38);
+  box-shadow:0 0 28px -10px rgba(255,74,61,.9)}
+#kill small{font-size:8.5px;letter-spacing:.2em;color:rgba(255,154,144,.65);font-weight:400}
 
-#toast{position:fixed;left:50%;bottom:calc(84px + var(--sb));transform:translate(-50%,14px);
-  background:#1d1d22;border:1px solid var(--line);border-radius:10px;padding:9px 14px;
+#toast{position:fixed;left:50%;bottom:calc(78px + var(--sb));transform:translate(-50%,14px);
+  background:#1d1515;border:1px solid rgba(225,38,28,.5);border-radius:10px;padding:9px 14px;
   font-size:11px;letter-spacing:.1em;opacity:0;pointer-events:none;transition:opacity .18s,transform .18s;
   max-width:88vw;text-align:center;z-index:20}
 #toast.show{opacity:1;transform:translate(-50%,0)}
 
 /* ---------- config ---------- */
-dialog{background:#141417;color:var(--ink);border:1px solid var(--line);border-radius:16px;
+dialog{background:#141214;color:var(--ink);border:1px solid var(--line);border-radius:16px;
   padding:0;width:min(92vw,380px);font:inherit}
-dialog::backdrop{background:rgba(0,0,0,.7)}
+dialog::backdrop{background:rgba(0,0,0,.72)}
 .dlg-h{padding:14px 16px;border-bottom:1px solid var(--line);font-size:11px;
   letter-spacing:.2em;color:var(--dim)}
-.dlg-b{padding:14px 16px;display:flex;flex-direction:column;gap:12px}
+.dlg-b{padding:14px 16px;display:flex;flex-direction:column;gap:12px;
+  max-height:62dvh;overflow-y:auto}
 label{display:block;font-size:9px;letter-spacing:.16em;color:var(--faint);text-transform:uppercase;margin-bottom:5px}
-input{width:100%;background:#0c0c0e;border:1px solid var(--line);border-radius:9px;
+input[type="text"],input:not([type]){width:100%;background:#0c0c0e;border:1px solid var(--line);border-radius:9px;
   padding:10px 11px;color:var(--ink);font:inherit;font-size:12px}
-input:focus{outline:none;border-color:var(--blue)}
+input:focus{outline:none;border-color:rgba(225,38,28,.8)}
 .dlg-f{display:flex;gap:8px;padding:0 16px 16px}
 .btn{flex:1;padding:11px;border-radius:10px;border:1px solid var(--line);font-size:11px;
   letter-spacing:.14em;text-align:center;background:#1a1a1e}
-.btn.pri{border-color:rgba(74,155,234,.5);color:var(--blue)}
+.btn.pri{border-color:rgba(225,38,28,.65);color:var(--red-soft)}
 .hint{font-size:9.5px;color:var(--faint);line-height:1.6}
-.dlg-b{max-height:62dvh;overflow-y:auto}
 .names{display:flex;flex-direction:column;gap:7px}
 .nrow{display:flex;align-items:center;gap:8px}
 .nrow i{font-style:normal;font-size:9px;color:var(--faint);width:12px;text-align:right;flex:none}
 .nrow input{padding:8px 10px;font-size:12px}
 </style>
 </head>
-<body>
+<body data-page="drive">
 
 <header>
   <div class="brand">
@@ -144,7 +253,106 @@ input:focus{outline:none;border-color:var(--blue)}
   </div>
 </header>
 
-<main id="grid"></main>
+<nav class="tabs" role="tablist" aria-label="Panel pages">
+  <button class="tab active" role="tab" id="tab-drive" aria-controls="page-drive"
+          aria-selected="true" data-page="drive">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+      <circle cx="12" cy="12" r="8.5"/><path d="M12 12l4-3.5"/><path d="M12 3.5v2M20.5 12h-2M12 20.5v-2M3.5 12h2"/>
+    </svg>
+    DRIVE
+  </button>
+  <button class="tab" role="tab" id="tab-music" aria-controls="page-music"
+          aria-selected="false" data-page="music">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+      <path d="M9 18V5l10-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/>
+    </svg>
+    MUSIC
+  </button>
+  <button class="tab" role="tab" id="tab-maps" aria-controls="page-maps"
+          aria-selected="false" data-page="maps">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+      <path d="M12 21s6.5-5.6 6.5-10.5a6.5 6.5 0 1 0-13 0C5.5 15.4 12 21 12 21z"/>
+      <circle cx="12" cy="10.5" r="2.3"/>
+    </svg>
+    MAPS
+  </button>
+</nav>
+
+<main id="views">
+  <section class="page active" id="page-drive" role="tabpanel" aria-labelledby="tab-drive">
+    <div class="dash" id="dash"></div>
+  </section>
+
+  <section class="page" id="page-music" role="tabpanel" aria-labelledby="tab-music" hidden>
+    <div class="page-head">
+      <h2>MUSIC</h2>
+      <p>Tap a tile to open it on this phone</p>
+    </div>
+    <div class="tiles">
+      <button class="tile" data-open="spotify">
+        <span class="tile-ico">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+            <circle cx="12" cy="12" r="9"/>
+            <path d="M7.5 9.2c3.2-.8 6.4-.4 9 1.2M8.2 12.2c2.6-.6 5.1-.3 7.2 1M9 15.1c1.9-.4 3.6-.2 5.1.7"/>
+          </svg>
+        </span>
+        <span class="tile-txt"><strong>Spotify</strong><small>Open the app</small></span>
+        <span class="tile-go">OPEN</span>
+      </button>
+      <button class="tile" data-open="ytmusic">
+        <span class="tile-ico">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+            <circle cx="12" cy="12" r="9"/><path d="M10 8.6l6 3.4-6 3.4V8.6z"/>
+          </svg>
+        </span>
+        <span class="tile-txt"><strong>YouTube Music</strong><small>Open the app</small></span>
+        <span class="tile-go">OPEN</span>
+      </button>
+      <button class="tile" data-open="youtube">
+        <span class="tile-ico">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+            <rect x="3" y="5.5" width="18" height="13" rx="4"/>
+            <path d="M10 9.2l5 2.8-5 2.8V9.2z"/>
+          </svg>
+        </span>
+        <span class="tile-txt"><strong>YouTube</strong><small>Open the app</small></span>
+        <span class="tile-go">OPEN</span>
+      </button>
+    </div>
+    <div class="note-card">
+      Music keeps playing when you switch back to DRIVE. If the app is not installed,
+      the phone opens the website in your browser. Use the phone's volume buttons.
+    </div>
+  </section>
+
+  <section class="page" id="page-maps" role="tabpanel" aria-labelledby="tab-maps" hidden>
+    <div class="page-head">
+      <h2>MAPS</h2>
+      <p>Open the map or start navigation</p>
+    </div>
+    <div class="tiles">
+      <button class="tile" data-open="maps">
+        <span class="tile-ico">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+            <path d="M12 21s6.5-5.6 6.5-10.5a6.5 6.5 0 1 0-13 0C5.5 15.4 12 21 12 21z"/>
+            <circle cx="12" cy="10.5" r="2.3"/>
+          </svg>
+        </span>
+        <span class="tile-txt"><strong>Google Maps</strong><small>Open the map</small></span>
+        <span class="tile-go">OPEN</span>
+      </button>
+    </div>
+    <form class="nav-card" id="navForm">
+      <label for="dest">Destination</label>
+      <div class="nav-row">
+        <input id="dest" type="text" placeholder="123 Main St, city" enterkeyhint="go"
+               autocapitalize="words" autocomplete="off" spellcheck="false">
+        <button type="submit" id="goBtn">GO</button>
+      </div>
+      <div class="hint">Starts turn-by-turn driving directions in Google Maps. If Maps is not installed, opens Google Maps in the browser.</div>
+    </form>
+  </section>
+</main>
 
 <div id="log"></div>
 
@@ -186,17 +394,33 @@ input:focus{outline:none;border-color:var(--blue)}
  *        "momentary" -> press and hold to energise
  * ------------------------------------------------------------------ */
 const CH = [
-  { name:"Starter",    sub:"hold to crank · 4s max", mode:"momentary", wide:true, hot:true, maxMs:4000 },
-  { name:"Ignition",   sub:"held if link drops",     mode:"latch" },
-  { name:"Fuel Pump",  sub:"held if link drops",     mode:"latch" },
-  { name:"Compressor", sub:"air",                    mode:"latch" },
-  { name:"Fan",        sub:"cooling",                mode:"latch" },
-  { name:"Lights",     sub:"headlamp",               mode:"latch" },
-  { name:"Acc",        sub:"accessory",              mode:"latch" },
-  { name:"Spare",      sub:"aux 8",                  mode:"latch", wide:true },
+  { name:"Starter",    sub:"hold to crank · 4s max", mode:"momentary", ico:"power", maxMs:4000 },
+  { name:"Ignition",   sub:"held if link drops",     mode:"latch", ico:"ignition" },
+  { name:"Fuel Pump",  sub:"held if link drops",     mode:"latch", ico:"fuel" },
+  { name:"Compressor", sub:"air",                    mode:"latch", ico:"air" },
+  { name:"Fan",        sub:"cooling",                mode:"latch", ico:"fan" },
+  { name:"Lights",     sub:"headlamp",               mode:"latch", ico:"lights" },
+  { name:"Acc",        sub:"accessory",              mode:"latch", ico:"acc" },
+  { name:"Spare",      sub:"aux 8",                  mode:"latch", ico:"spare" },
 ];
 
+const AREA = ["start", "c1", "c2", "c3", "c4", "c5", "c6", "c7"];
+
+const ICONS = {
+  ignition: '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M13 2 5 13h5l-1 9 8-11h-5l1-9z"/></svg>',
+  fuel:     '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3s6 6.2 6 10.5a6 6 0 0 1-12 0C6 9.2 12 3 12 3z"/><path d="M9.5 14.2a2.6 2.6 0 0 0 2.5 2.2"/></svg>',
+  air:      '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 8h9a3 3 0 1 0-3-3"/><path d="M3 12h13a3 3 0 1 1-3 3"/><path d="M3 16h6a2.5 2.5 0 1 1-2.5 2.5"/></svg>',
+  fan:      '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><circle cx="12" cy="12" r="2.1"/><path d="M12 9.9c0-4 1.4-6 3.8-6 1.6 2.4 0 5-3.8 6zM12 14.1c0 4-1.4 6-3.8 6-1.6-2.4 0-5 3.8-6zM9.9 12c-4 0-6-1.4-6-3.8 2.4-1.6 5 0 6 3.8zM14.1 12c4 0 6 1.4 6 3.8-2.4 1.6-5 0-6-3.8z"/></svg>',
+  lights:   '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M9 18h6M10 21h4"/><path d="M8.5 15.5A6 6 0 1 1 15.5 15.5c-.6.7-1 1.4-1 2.5h-5c0-1.1-.4-1.8-1-2.5z"/></svg>',
+  acc:      '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M9 3v5M15 3v5"/><path d="M7 8h10v3a5 5 0 0 1-10 0V8z"/><path d="M12 16v5"/></svg>',
+  spare:    '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 8v8M8 12h8"/></svg>',
+};
+
 const HOLD_MS = 700;   // how long you must hold the starter before it energises
+const DEST_KEY = "rr.dest";
+
+/* ---------- native bridge (Android app) ---------- */
+const NATIVE = (typeof window.RatRodNative !== "undefined");
 
 /* ---------- storage (a file:// WebView may refuse localStorage) ---------- */
 /* Inside the app the WebView may refuse localStorage for the file:// origin,
@@ -241,9 +465,6 @@ function applyNames(){
   cards.forEach((el, i) => { el.querySelector(".nm").textContent = CH[i].name; });
 }
 
-/* true when running inside the Android app with the USB-serial bridge */
-const NATIVE = (typeof window.RatRodNative !== "undefined");
-
 const cfg = {
   base:  LS.get("rr.base",  ""),
   token: LS.get("rr.token", ""),
@@ -280,7 +501,7 @@ function log(msg, cls){
              String(d.getSeconds()).padStart(2,"0");
   logLines.unshift(`<b>${ts}</b> <span class="${cls||""}">${msg}</span>`);
   if (logLines.length > 30) logLines.pop();
-  $("#log").innerHTML = logLines.slice(0,3).join("<br>");
+  $("#log").innerHTML = logLines.slice(0,2).join("<br>");
 }
 
 function setPill(kind, text){
@@ -337,23 +558,55 @@ async function pushAllOff(){
   return api("/api/all-off", "POST");
 }
 
+/* ---------- launch music + maps apps on the phone ---------- */
+const APPS = {
+  spotify: { label:"SPOTIFY",      pkg:"com.spotify.music",                     uri:"", fallback:"https://open.spotify.com" },
+  ytmusic: { label:"YOUTUBE MUSIC",pkg:"com.google.android.apps.youtube.music", uri:"", fallback:"https://music.youtube.com" },
+  youtube: { label:"YOUTUBE",      pkg:"com.google.android.youtube",            uri:"", fallback:"https://www.youtube.com" },
+  maps:    { label:"GOOGLE MAPS",  pkg:"com.google.android.apps.maps",          uri:"", fallback:"https://www.google.com/maps" },
+};
+
+function launch(pkg, uri, fallback){
+  if (NATIVE){
+    try { nativeJson("open", pkg, uri || "", fallback); }
+    catch (e) { toast("COULD NOT OPEN APP"); }
+    return;
+  }
+  try {
+    const w = window.open(fallback, "_blank");
+    if (!w) location.href = fallback;
+  } catch (e) { location.href = fallback; }
+}
+
 /* ---------- build the panel ---------- */
 function build(){
-  const grid = $("#grid");
+  const grid = $("#dash");
   CH.forEach((c, i) => {
     const b = document.createElement("button");
-    b.className = "card" + (c.wide ? " wide" : "") + (c.hot ? " hot" : "");
-    b.dataset.i = i;
-    b.innerHTML = `
-      <div class="inf">
-        <div class="row"><span class="led"></span><span class="nm">${esc(c.name)}</span></div>
-        <div class="sb">${c.sub}</div>
-      </div>
-      <div class="bar"><i></i></div>`;
-    if (c.mode === "latch") {
-      b.addEventListener("click", () => toggle(i));
-    } else {
+    b.dataset.i = String(i);
+    b.style.gridArea = AREA[i];
+    if (i === 0) {
+      b.className = "card starter";
+      b.setAttribute("aria-label", c.name + " — press and hold to crank");
+      b.innerHTML = `
+        <svg class="gauge" viewBox="0 0 200 200" aria-hidden="true">
+          <circle class="g-ticks" cx="100" cy="100" r="94"/>
+          <circle class="g-track" cx="100" cy="100" r="86"/>
+          <circle class="g-prog" cx="100" cy="100" r="86" transform="rotate(-90 100 100)"/>
+        </svg>
+        <span class="g-core">
+          <span class="led"></span>
+          <span class="nm">${esc(c.name)}</span>
+          <span class="sb">${c.sub}</span>
+        </span>`;
       wireHold(b, i);
+    } else {
+      b.className = "card" + (i === 7 ? " wide" : "");
+      b.innerHTML = `
+        <span class="top">${ICONS[c.ico] || ""}<span class="led"></span></span>
+        <span class="nm">${esc(c.name)}</span>
+        <span class="sb">${c.sub}</span>`;
+      b.addEventListener("click", () => toggle(i));
     }
     grid.appendChild(b);
     cards.push(b);
@@ -370,15 +623,22 @@ async function toggle(i){
 /* press-and-hold for momentary channels */
 function wireHold(el, i){
   const bar = el.querySelector(".bar i");
+  const ring = el.querySelector(".g-prog");
+  const RING_C = 2 * Math.PI * 86;
   const info = el.querySelector(".sb");
   const label = info.textContent;
   let raf = null, armT = null, crankT = null, down = false;
+
+  function setProgress(p){
+    if (bar) bar.style.width = (p * 100) + "%";
+    if (ring) ring.style.strokeDashoffset = String(RING_C * (1 - p));
+  }
 
   function reset(){
     cancelAnimationFrame(raf);
     clearTimeout(armT); clearTimeout(crankT);
     el.classList.remove("arming","cranking");
-    bar.style.width = st[i] ? "100%" : "0%";
+    setProgress(st[i] ? 1 : 0);
     info.textContent = label;
   }
 
@@ -391,7 +651,7 @@ function wireHold(el, i){
     const t0 = performance.now();
     const tick = () => {
       const p = Math.min(1, (performance.now() - t0) / HOLD_MS);
-      bar.style.width = (p * 100) + "%";
+      setProgress(p);
       if (p < 1) raf = requestAnimationFrame(tick);
     };
     raf = requestAnimationFrame(tick);
@@ -480,12 +740,22 @@ async function allOff(){
 }
 
 /* ---------- render ---------- */
+function setStarterRing(p){
+  const ring = cards[0] && cards[0].querySelector(".g-prog");
+  if (ring) ring.style.strokeDashoffset = String(2 * Math.PI * 86 * (1 - p));
+}
+
 function paint(){
   cards.forEach((el, i) => {
     const on = !!st[i];
     el.classList.toggle("on", on);
     el.classList.toggle("dead", !online && !demo);
+    el.setAttribute("aria-pressed", on ? "true" : "false");
   });
+  const sc = cards[0];
+  if (sc && !sc.classList.contains("arming") && !sc.classList.contains("cranking")) {
+    setStarterRing(st[0] ? 1 : 0);
+  }
 
   if (NATIVE){
     if (!online)        setPill("bad",  "APP LINK");
@@ -531,6 +801,45 @@ async function poll(){
   }
   pollT = setTimeout(poll, demo ? 4000 : 1100);
 }
+
+/* ---------- page tabs ---------- */
+function showPage(name){
+  if (!document.getElementById("page-" + name)) return;
+  document.querySelectorAll(".tab").forEach(t => {
+    const on = t.dataset.page === name;
+    t.classList.toggle("active", on);
+    t.setAttribute("aria-selected", on ? "true" : "false");
+  });
+  document.querySelectorAll(".page").forEach(p => {
+    const on = p.id === "page-" + name;
+    p.classList.toggle("active", on);
+    p.hidden = !on;
+  });
+  document.body.dataset.page = name;
+}
+
+/* ---------- music + maps actions ---------- */
+document.querySelectorAll("[data-open]").forEach(btn => {
+  btn.addEventListener("click", () => {
+    const a = APPS[btn.dataset.open];
+    if (!a) return;
+    launch(a.pkg, a.uri, a.fallback);
+    log("OPEN " + a.label);
+  });
+});
+
+$("#navForm").addEventListener("submit", e => {
+  e.preventDefault();
+  const q = $("#dest").value.trim();
+  if (!q){ toast("ENTER A DESTINATION"); $("#dest").focus(); return; }
+  LS.set(DEST_KEY, q);
+  $("#dest").blur();
+  const enc = encodeURIComponent(q);
+  launch("com.google.android.apps.maps",
+         "google.navigation:q=" + enc + "&mode=d",
+         "https://www.google.com/maps/dir/?api=1&destination=" + enc);
+  log("NAVIGATE " + esc(q));
+});
 
 /* ---------- settings dialog ---------- */
 function nameRows(){
@@ -598,15 +907,25 @@ $("#pill").addEventListener("click", () => {
         : "USB LINK OK");
 });
 $("#kill").addEventListener("click", allOff);
+document.querySelectorAll(".tab").forEach(t => {
+  t.addEventListener("click", () => {
+    showPage(t.dataset.page);
+    navigator.vibrate && navigator.vibrate(8);
+  });
+});
 
 /* starter must never stay energised if the app is backgrounded */
 document.addEventListener("visibilitychange", () => {
   if (document.hidden && st[0]) sendRelay(0, false);
 });
 
+const savedDest = LS.get(DEST_KEY, "");
+if (savedDest) $("#dest").value = savedDest;
+
 loadNames();
 build();
 applyNames();
+showPage("drive");
 paint();
 log("panel ready");
 poll();

@@ -126,6 +126,11 @@ const uint8_t LINK_HOLD_MASK = 0b00110110;  // ignition, pump, fan, lights
 The board boots with every relay **off**, before any pin becomes an output, so
 there is no power-up clack.
 
+While the board is in reset or booting, its pins float. On an active-low relay
+board a floating input can turn a relay on. Fit a 10 kΩ resistor from each `IN`
+pin to the relay board's `VCC` (opto side) so every channel stays off until the
+sketch drives it.
+
 ---
 
 ## Building the app
@@ -161,7 +166,7 @@ for your file manager is usually needed.
 2. The app opens. The pill in the top right reads **USB LINK** when the board is
    answering.
 3. Tap a relay to latch it on or off. Hold the **Starter** card for about
-   0.7 s — it cranks while you hold, and cuts itself at 4 s no matter what.
+   0.8 s — it cranks while you hold, and cuts itself at 4 s no matter what.
 4. **ALL OFF** drops everything immediately.
 5. The **gear** button renames any of the eight buttons. Names are stored on the
    phone (native `SharedPreferences`, mirrored into `localStorage`) and survive
@@ -180,8 +185,10 @@ Things that go wrong in a car, and what happens:
 |---|---|
 | Phone unplugged mid-drive | Uno cuts everything except ignition, fuel pump, fan, lights after 3 s |
 | App killed / phone dies | same as above |
-| Cable is fine, Uno crashed | last relay state holds — that is why the **ALL OFF** button and a physical kill switch matter |
-| Plug in the cable while running | **the Uno resets** (DTR), relays drop for ~2 s |
+| Uno firmware hangs | hardware watchdog resets the Uno within 2 s, all relays go off; the app log shows `UNO boot: watchdog` |
+| Supply dips (relay coils, cranking) | brown-out reset; the app log shows `UNO boot: brown-out` |
+| Cable is fine, Uno keeps resetting | check the relay coil supply and the 10 kΩ pull-ups; the last reset reason is in the app log |
+| Plug in the cable while running | **the Uno resets** (DTR), relays drop for ~2 s; the app log shows `UNO boot: reset` |
 | Phone locks screen | app keeps running while foregrounded; if Android kills it, the 3 s fail-safe applies |
 
 The reset-on-connect is worth designing around: don't plug in the phone with the
@@ -202,8 +209,22 @@ serial monitor.
 | → board | `X` | all off |
 | ← board | `S:01010000` | state, channel 1 first |
 | ← board | `A:3:1` | acknowledged |
+| ← board | `BOOT:rat-rod-relay r=POR` | sent once after every reset: `POR` power-on, `EXT` reset pin, `BOR` brown-out, `WDT` watchdog |
 | ← board | `W:link-lost` | fail-safe fired |
 | ← board | `E:CMD` | unknown command |
+
+## If the panel says ARDUINO NOT ANSWERING
+
+- The app asks the board for its state (`S`) every second and sends the
+  heartbeat (`K`) every 500 ms. The Uno never answers `K`, so an older app that
+  sent only `K` lost track of the board 4 s after the last button press. Update
+  the app; no reflash is needed for that fix.
+- `UNO boot: watchdog` in the log means the firmware stalled and the watchdog
+  reset the board. `UNO boot: brown-out` means the 5 V supply dipped (usually
+  relay coils or cranking). `UNO boot: power-on` is normal on plug-in.
+- If the relays hold their last state but nothing answers, the firmware that is
+  on the board is older than this sketch. Reflash the Uno to get the watchdog
+  and the reset-reason boot line.
 
 ---
 

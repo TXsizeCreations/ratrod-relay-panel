@@ -21,6 +21,7 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.TimeUnit;
+import java.util.concurrent.atomic.AtomicInteger;
 
 /**
  * Owns the USB serial link to the Arduino Uno.
@@ -35,6 +36,13 @@ import java.util.concurrent.TimeUnit;
  *
  *   <- S:01010000   8 bit state, channel 1 first
  *   <- A:<ch>:<0|1> acknowledgement
+ *   <- BOOT:rat-rod-relay r=POR|EXT|BOR|WDT  reset banner
+ *   <- W:...        warning, e.g. link-lost
+ *   <- E:...        error
+ *
+ * The Uno never answers the K heartbeat, so the ticker also sends an S
+ * request every second. That keeps the state fresh and keeps the app from
+ * timing out a board that is answering perfectly well.
  */
 public class RelayLink implements SerialInputOutputManager.Listener {
 
@@ -43,20 +51,26 @@ public class RelayLink implements SerialInputOutputManager.Listener {
 
     private static final int BAUD = 115200;
     private static final long MCU_TIMEOUT_MS = 4000;
+    private static final int MAX_PENDING_WRITES = 8;
 
     private final Context ctx;
     private final UsbManager usb;
 
     private final ExecutorService writer = Executors.newSingleThreadExecutor();
     private ScheduledExecutorService ticker;
+    private int tick = 0;
 
     private final StringBuilder rx = new StringBuilder();
     private final int[] state = new int[8];
+    private final AtomicInteger pendingWrites = new AtomicInteger();
 
     private UsbSerialPort port;
     private SerialInputOutputManager io;
     private volatile boolean open = false;
     private volatile long lastMcu = 0;
+    private volatile String boot = "";
+    private volatile String evt = "";
+    private volatile int evtSeq = 0;
 
     public RelayLink(Context context) {
         this.ctx = context.getApplicationContext();
@@ -74,7 +88,7 @@ public class RelayLink implements SerialInputOutputManager.Listener {
     }
 
     public String statusJson() {
-        StringBuilder sb = new StringBuilder(96);
+        StringBuilder sb = new StringBuilder(128);
         sb.append("{\"ch\":[");
         for (int i = 0; i < 8; i++) {
             if (i > 0) sb.append(',');
@@ -82,6 +96,9 @@ public class RelayLink implements SerialInputOutputManager.Listener {
         }
         sb.append("],\"link\":").append(mcuAlive());
         sb.append(",\"usb\":").append(open);
+        sb.append(",\"boot\":\"").append(boot).append('"');
+        sb.append(",\"evt\":\"").append(evt).append('"');
+        sb.append(",\"evtseq\":").append(evtSeq);
         sb.append('}');
         return sb.toString();
     }
@@ -153,8 +170,15 @@ public class RelayLink implements SerialInputOutputManager.Listener {
 
     private void startTicker() {
         stopTicker();
+        tick = 0;
         ticker = Executors.newSingleThreadScheduledExecutor();
-        ticker.scheduleAtFixedRate(() -> write("K\n"), 500, 700, TimeUnit.MILLISECONDS);
+        // K feeds the Uno's 3 s link watchdog. S asks for the relay states:
+        // the Uno does not answer K, so without a periodic S the app hears
+        // nothing between commands and calls the board dead after 4 s.
+        ticker.scheduleAtFixedRate(() -> {
+            write("K\n");
+            if ((tick++ & 1) == 0) write("S\n");
+        }, 300, 500, TimeUnit.MILLISECONDS);
     }
 
     private void stopTicker() {
@@ -199,13 +223,19 @@ public class RelayLink implements SerialInputOutputManager.Listener {
 
     private void write(final String s) {
         if (!open || port == null) return;
+        if (pendingWrites.get() >= MAX_PENDING_WRITES) return;  // stalled port: drop, do not queue forever
+        pendingWrites.incrementAndGet();
         writer.execute(() -> {
-            UsbSerialPort p = port;
-            if (p == null) return;
             try {
+                UsbSerialPort p = port;
+                if (p == null) return;
                 p.write(s.getBytes(StandardCharsets.US_ASCII), 300);
             } catch (IOException e) {
                 Log.w(TAG, "write failed", e);
+                // a dead port must not leave the UI believing the link is up
+                close();
+            } finally {
+                pendingWrites.decrementAndGet();
             }
         });
     }
@@ -245,9 +275,43 @@ public class RelayLink implements SerialInputOutputManager.Listener {
                 } catch (NumberFormatException ignored) {
                 }
             }
+        } else if (line.startsWith("BOOT:")) {
+            boot = resetWord(line);
+            markEvent("boot: " + boot);
         } else if (line.startsWith("W:")) {
             Log.w(TAG, "uno warning: " + line);
+            markEvent("warn: " + line.substring(2));
+        } else if (line.startsWith("E:")) {
+            Log.w(TAG, "uno error: " + line);
+            markEvent("error: " + line.substring(2));
         }
+    }
+
+    private void markEvent(String what) {
+        evt = safe(what);
+        evtSeq++;
+    }
+
+    /** Printable ASCII only, no quotes or backslashes, so it is safe inside JSON. */
+    private static String safe(String s) {
+        StringBuilder b = new StringBuilder();
+        for (int i = 0; i < s.length() && b.length() < 48; i++) {
+            char c = s.charAt(i);
+            if (c >= 0x20 && c <= 0x7E && c != '"' && c != '\\') b.append(c);
+        }
+        return b.toString();
+    }
+
+    /** "BOOT:rat-rod-relay r=BOR" -> "brown-out" */
+    private static String resetWord(String line) {
+        int i = line.indexOf("r=");
+        if (i < 0 || i + 5 > line.length()) return "unknown";
+        String c = line.substring(i + 2, i + 5);
+        if ("POR".equals(c)) return "power-on";
+        if ("BOR".equals(c)) return "brown-out";
+        if ("WDT".equals(c)) return "watchdog";
+        if ("EXT".equals(c)) return "reset";
+        return safe(c);
     }
 
     @Override
